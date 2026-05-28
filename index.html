@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILU Focus Morning</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1a1a2e; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: #1a1a2e; color: white; padding: 8px; z-index: 100; }
+    .skip-link:focus { top: 0; }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px; background: white; border-bottom: 1px solid #e0e0e0;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .logo img { width: 160px; height: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: #333; transition: color 0.2s; }
+    .nav-links a:hover { color: #6c63ff; }
+    .nav-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: #333; }
+    .mobile-nav { display: none; background: white; border-bottom: 1px solid #e0e0e0; padding: 16px 40px; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 10px 0; font-size: 14px; font-weight: 500; color: #333; border-bottom: 1px solid #f0f0f0; }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    section { max-width: 860px; margin: 0 auto; padding: 80px 24px 60px; text-align: center; }
+    section h1 { font-size: 48px; font-weight: 300; color: #1a1a2e; margin-bottom: 8px; }
+    section h1 strong { font-weight: 700; }
+    section h2 { font-size: 24px; font-weight: 600; margin: 40px 0 16px; color: #1a1a2e; }
+    section h3 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; color: #1a1a2e; }
+    section h4 { font-size: 18px; font-weight: 600; margin: 48px 0 24px; text-transform: uppercase; letter-spacing: 1px; color: #1a1a2e; }
+    section h5 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; color: #1a1a2e; }
+    p { font-size: 16px; color: #444; margin-bottom: 16px; }
+    hr { border: none; border-top: 1px solid #e0e0e0; margin: 48px auto; max-width: 600px; }
+    footer { text-align: center; padding: 24px; font-size: 14px; color: #888; }
+    img { max-width: 100%; height: auto; }
+    .btn {
+      display: inline-block; padding: 10px 28px; background: #6c63ff; color: white;
+      border-radius: 6px; font-weight: 600; font-size: 14px; transition: background 0.2s; margin: 8px 0 20px;
+    }
+    .btn:hover { background: #5a52e0; }
+    .section-img { margin: 24px auto; }
+    .flex-center { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 24px 0; }
+
+    /* Home */
+    .checklist { list-style: none; text-align: left; display: inline-block; margin: 0 auto 32px; }
+    .checklist li { font-size: 16px; color: #444; padding: 6px 0; }
+    .checklist li::before { content: "✅ "; }
+    .image-bulb { margin: 40px auto; }
+    .image-bulb img { width: 120px; height: auto; }
+
+    /* Mindset */
+    .mindset-hdr img { max-width: 400px; }
+
+    /* Tools */
+    .tool-card { text-align: left; max-width: 600px; margin: 32px auto; padding: 0 16px; }
+    .tool-card .tool-icon { margin-bottom: 8px; }
+
+    /* Work hacks */
+    .intro-text { font-size: 17px; max-width: 700px; margin: 0 auto 32px; color: #444; }
+    .audio-card {
+      background: #f5f5ff; border-radius: 12px; padding: 24px; max-width: 500px;
+      margin: 16px auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .audio-card .lang { font-weight: 600; font-size: 16px; }
+    .audio-card .duration { color: #666; font-size: 14px; }
+    .audio-card .play-btn {
+      width: 40px; height: 40px; border-radius: 50%; background: #6c63ff; color: white;
+      border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: background 0.2s;
+    }
+    .audio-card .play-btn:hover { background: #5a52e0; }
+    .challenge-badge { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 32px 0; }
+
+    /* Human element */
+    .dimension-card {
+      background: #f5f5ff; border-radius: 12px; padding: 24px; text-align: center; width: 200px;
+    }
+    .dimension-card p { font-size: 14px; font-weight: 600; margin: 0; }
+    .benefits-badge { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+    .benefits-badge span {
+      background: #eef0ff; color: #1a1a2e; padding: 6px 18px; border-radius: 20px; font-size: 14px; font-weight: 500;
+    }
+    .game-section {
+      background: linear-gradient(135deg, #6c63ff, #5a52e0); color: white;
+      border-radius: 16px; padding: 40px 24px; margin: 32px 0;
+    }
+    .game-section h2, .game-section p { color: white; }
+    .game-section .btn { background: white; color: #6c63ff; }
+    .game-section .btn:hover { background: #f0f0ff; }
+
+    /* active link highlight via JS */
+    .nav-links a.active, .mobile-nav a.active { color: #6c63ff; font-weight: 600; }
+
+    @media (max-width: 768px) {
+      nav { padding: 12px 20px; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .logo img { width: 120px; }
+      section { padding: 60px 20px 40px; }
+      section h1 { font-size: 32px; }
+    }
+    @media (min-width: 769px) { .nav-toggle { display: none; } }
+  </style>
+</head>
+<body>
+  <a href="#home" class="skip-link">Skip to content</a>
+
+  <nav>
+    <a href="#home" class="logo"><img src="https://iluma.bio/hs-fs/hubfs/Logo%20iluma.png?width=250&height=110&name=Logo%20iluma.png" alt="Logo iluma" /></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open main navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#mindset">Mindset</a></li>
+      <li><a href="#tools">Iluma tools</a></li>
+      <li><a href="#hacks">Work hacks</a></li>
+      <li><a href="#human">Human element</a></li>
+    </ul>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home">Home</a>
+    <a href="#mindset">Mindset</a>
+    <a href="#tools">Iluma tools</a>
+    <a href="#hacks">Work hacks</a>
+    <a href="#human">Human element</a>
+  </div>
+
+  <!-- HOME -->
+  <section id="home">
+    <h1>Welcome to your<br /><strong>first Focus Morning!</strong></h1>
+    <h4>What is Focus Morning?</h4>
+    <p>Every Wednesday, you—and everyone at Iluma—have 4 hours blocked off on your Google Calendar to focus. Make the most of that time by:</p>
+    <ul class="checklist">
+      <li>Clearing out pending tasks</li>
+      <li>Making progress on meaningful projects</li>
+      <li>Reading or learning something that fuels your growth</li>
+    </ul>
+    <div class="image-bulb"><img src="https://iluma.bio/hubfs/light-bulb-realistic.png" alt="light-bulb-realistic" /></div>
+    <p>If you receive a meeting invitation scheduled during Focus Morning, make sure it's truly a priority. If not, talk to the person who invited you and suggest rescheduling.</p>
+    <div class="section-img"><img src="https://iluma.bio/hubfs/ILU-Gif%20palabras-1.gif" alt="ILU-Gif palabras-1" /></div>
+    <hr />
+    <footer>Copyright &copy; 2025, Iluma Alliance</footer>
+  </section>
+
+  <!-- MINDSET -->
+  <section id="mindset">
+    <h1>MINDSET</h1>
+    <div class="section-img mindset-hdr"><img src="https://iluma.bio/hs-fs/hubfs/Mindset-1.png?width=400&height=397&name=Mindset-1.png" alt="Mindset-1" /></div>
+    <p>Remember that our Mindset is the set of lenses through which we see the world. Discover some ways to embrace it.</p>
+    <div class="section-img"><img src="https://iluma.bio/hubfs/ILU-Mindset%20book.jpg" alt="ILU-Mindset book" /></div>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/ILU-Logo%20book%20mindset.png?width=300&height=126&name=ILU-Logo%20book%20mindset.png" alt="ILU-Logo book mindset" /></div>
+    <p>This book was conceived and designed for you, an infinitely curious person, an explorer and innovator, who sees the world as full of possibilities.</p>
+    <p>Its purpose isn't to replace your common sense, restrain your freedom, or hinder your creativity. Its purpose is to establish a shared language and to bring our Mindset closer using straightforward and tangible concepts.</p>
+    <p>We also use its pages as meeting icebreakers!</p>
+    <h3>Where to find it?</h3>
+    <p><strong>Physical copy:</strong> In your welcome kit</p>
+    <p><strong>Digital version:</strong> On our intranet (Mindset / Nuestro propósito)</p>
+    <a href="https://intranet.iluma.bio/nuestro-proposito/" class="btn" target="_blank">Click here to access it</a>
+    <hr />
+    <h2>Let's talk with Alejandro</h2>
+    <p>It is a virtual meeting held once or twice per semester, where Alejandro Mesa, CEO of Iluma Alliance, shares relevant updates about our ecosystem.</p>
+    <p><strong>How will you know about the meeting?</strong> You will receive an invitation via Google Calendar.</p>
+    <div class="section-img"><img src="https://iluma.bio/hubfs/322_VDP7479.jpg" alt="Alejandro Mesa" /></div>
+    <hr />
+    <footer>Copyright &copy; 2025, Iluma Alliance</footer>
+  </section>
+
+  <!-- ILUMA TOOLS -->
+  <section id="tools">
+    <h1>ILUMA TOOLS</h1>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/Iluma%20tools.png?width=700&height=694&name=Iluma%20tools.png" alt="Iluma tools" /></div>
+    <p>Discover the tools that power our ecosystem every day and keep them at your fingertips. You will need them!</p>
+    <hr />
+
+    <h2>Iluma Platforms</h2>
+
+    <div class="tool-card">
+      <div class="tool-icon"><img src="https://iluma.bio/hs-fs/hubfs/ILU-Triada.png?width=69&height=67&name=ILU-Triada.png" alt="Intranet" /></div>
+      <h5>Intranet</h5>
+      <p>It is our internal platform where you can access important information about our ecosystem, tools, and resources — all in one place.</p>
+      <p><strong>You will find access to all of the following platforms and resources on our intranet (tools section)!</strong></p>
+      <a href="https://intranet.iluma.bio/" class="btn" target="_blank">Click here to access it</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon"><img src="https://iluma.bio/hs-fs/hubfs/ILU-Midasoft-1.png?width=105&height=61&name=ILU-Midasoft-1.png" alt="Midasoft" /></div>
+      <h5>Midasoft</h5>
+      <p>Is the portal where you can manage <strong>everything related to your payroll</strong>, including vacation days, payslips, and employment certificates.</p>
+      <a href="https://premexcorp.midasoft.co/NGMidasoft/login/PM" class="btn" target="_blank">Click here to access it</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon"><img src="https://iluma.bio/hs-fs/hubfs/ILU-Mailu.png?width=90&height=65&name=ILU-Mailu.png" alt="Mailu" /></div>
+      <h5>Mailu</h5>
+      <p><strong>It is the helpdesk of our ecosystem, where you can:</strong> Get IT support, make ERP-related requests, request purchases for administrative operations, ask for BambooHR assistance, track the status of your tickets.</p>
+      <a href="https://ilumaservicedesk.iluma.bio/otrs/customer.pl" class="btn" target="_blank">Click here to access it</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon"><img src="https://iluma.bio/hs-fs/hubfs/ILU-Bamboo-1.png?width=164&height=36&name=ILU-Bamboo-1.png" alt="BambooHR" /></div>
+      <h5>BambooHR</h5>
+      <p>It's the platform for managing and searching employee information. You can view local news and celebration dates, access the directory and organizational chart, update your personal information, and more.</p>
+      <a href="https://ilumaalliance.bamboohr.com/login.php?r=%2Fhome" class="btn" target="_blank">Click here to access it</a>
+    </div>
+
+    <hr />
+    <h4>Additional Resources</h4>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/ILU-Mockup%20tools-1.png?width=1500&height=1270&name=ILU-Mockup%20tools-1.png" alt="Mockup tools" /></div>
+    <a href="https://intranet.iluma.bio/herramientas/" class="btn" target="_blank">Click here to access the Tools section of our intranet and explore these resources.</a>
+    <hr />
+
+    <div class="flex-center" style="gap:12px;">
+      <img src="https://iluma.bio/hs-fs/hubfs/ILU-mail.png?width=50&height=32&name=ILU-mail.png" alt="Mail" />
+      <h5 style="margin:0;">Deliveries and mail services</h5>
+    </div>
+    <p>This is the process for sending, receiving, or delivering packages within and outside our ecosystem. It is managed by the CAD team. If you need to send something, look for the 'Delivery' option on our intranet (Tools section / Solicitudes y reportes / Gestión de firmas y envíos de paquetes).</p>
+
+    <div class="flex-center" style="gap:12px; margin-top:32px;">
+      <img src="https://iluma.bio/hs-fs/hubfs/ILU-travel.png?width=50&height=50&name=ILU-travel.png" alt="Travel" />
+      <h5 style="margin:0;">Business Travel</h5>
+    </div>
+    <p>- For corporate transfers in Medellín, Cali, Bogotá, Barranquilla, Bucaramanga, and Cartagena: We use <strong>Cabify</strong> corporate account.<br />- For transfers to and from Medellín airport: we have <strong>designated contacts</strong>.<br />- For trips to other cities or abroad: our partner is <strong>Aviatur</strong>.</p>
+    <p>Whenever you need any of these services, you can find the contact details on our intranet (Tools section / Autogestión / Viajes Iluma).</p>
+
+    <div class="flex-center" style="gap:12px; margin-top:32px;">
+      <img src="https://iluma.bio/hs-fs/hubfs/ILU-bus.png?width=50&height=48&name=ILU-bus.png" alt="Bus" />
+      <h5 style="margin:0;">Company bus route</h5>
+    </div>
+    <p>If you need to use the corporate transportation to our sites in Oriente Antioqueño, please check the schedules, stops, and rules on our intranet (Tools section / Autogestión / Ruta de transporte).</p>
+    <p>Depending on your role, you may have specific activities that require the use of other tools, such as registering suppliers, reimbursements requests, documents searching, and more.</p>
+    <p><strong>Links to these tools or guides for some processes are available on the intranet whenever you need them.</strong></p>
+
+    <div style="margin: 40px 0;">
+      <a href="https://sites.google.com/premexcorp.com/mendevacantes?usp=sharing" class="btn" target="_blank">Conoce nuestras vacantes Trainee Pro</a>
+    </div>
+
+    <hr />
+    <footer>Copyright &copy; 2025, Iluma Alliance</footer>
+  </section>
+
+  <!-- WORK HACKS -->
+  <section id="hacks">
+    <h1>WORK HACKS</h1>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/Work%20hacks-2.png?width=700&height=694&name=Work%20hacks-2.png" alt="Work hacks" /></div>
+    <p class="intro-text">Discover the habits, agreements, and tools that shape the way we work at Iluma. These hacks will make your day smoother and more intentional.</p>
+
+    <h3>Feedback Culture</h3>
+    <p>In our ecosystem, we are what we talk about. <strong>Conversations</strong> help us grow, learn, and become our best version.</p>
+    <p>We invite you to explore our Feedback Guide and discover how we build conversations that make a difference.</p>
+    <a href="https://drive.google.com/file/d/1UUP3gvsziriAnzbTpN56sOakS_OLEKoY/view?usp=sharing" class="btn" target="_blank">Click here to take a look!</a>
+
+    <h3>Work in Balance</h3>
+    <p>At Iluma, we believe that balancing work, personal, and family life is a priority. That's why we value everyone's time and strive to boost our productivity.</p>
+    <p><strong>Listen in to discover the daily practices that help us achieve that balance.</strong> Choose your preferred language and press play.</p>
+
+    <div class="audio-card">
+      <div><div class="lang">Español</div><div class="duration">5:45</div></div>
+      <button class="play-btn" aria-label="Play Spanish audio">▶</button>
+    </div>
+    <div class="audio-card">
+      <div><div class="lang">English</div><div class="duration">2:15</div></div>
+      <button class="play-btn" aria-label="Play English audio">▶</button>
+    </div>
+
+    <hr />
+    <h2>Google Workspace</h2>
+    <p>Watch these <strong>one-minute tutorials</strong> to learn smart Google Workspace hacks that match Iluma's work style and make your day easier.</p>
+    <p>If you are infinitely curious and want to <strong>continue exploring more Google Workspace</strong> tools, we invite you to take advantage of these resources.</p>
+    <div class="challenge-badge">
+      <a href="https://www.yoaprendoapps.com/m%C3%B3dulos/b%C3%A1sico" class="btn" target="_blank">Quick tutorials</a>
+      <a href="https://support.google.com/a/users?utm_source=chatgpt.com#topic=11499463" class="btn" target="_blank">Learn directly with Google</a>
+    </div>
+
+    <hr />
+    <h2>Google's Artificial Intelligence tips</h2>
+
+    <h3>Write better emails automatically</h3>
+    <p>- Draft emails from scratch with just a prompt.<br />- Refine the tone, add details, or make it formal in seconds.</p>
+    <div class="section-img"><img src="https://iluma.bio/hubfs/A1dDw79l77z3HmZyTpG6yn9UdZlUoOmwrYGA-1.gif" alt="Write better emails" /></div>
+    <a href="https://support.google.com/mail/answer/13955415?hl=en&co=GENIE.Platform%3DDesktop" class="btn" target="_blank">Click here for all the details</a>
+
+    <h3>Capture meeting notes automatically</h3>
+    <p>- Instantly share notes with your team via Calendar.<br />- Stay updated with 'Summary so far' — even if you join late!</p>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/ebb0vmlUC8sBI3BwxSiOwkqwGwLaEewk3maY-1.gif?width=700&height=491&name=ebb0vmlUC8sBI3BwxSiOwkqwGwLaEewk3maY-1.gif" alt="Meeting notes" /></div>
+    <a href="https://support.google.com/meet/answer/14754931?hl=en-id&ref_topic=14074548" class="btn" target="_blank">Click here for all the details</a>
+
+    <hr />
+
+    <h3>Get a full summary of your Google Doc</h3>
+    <p>- Use AI Summary to generate a smart recap instantly.<br />- Save time and stay focused on what really matters.</p>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/DOCS-1.png?width=1525&height=786&name=DOCS-1.png" alt="Google Docs" /></div>
+    <a href="https://support.google.com/docs/answer/14355406" class="btn" target="_blank">Click here for all the details</a>
+
+    <h3>Analyze, build, and visualize in Sheets automatically</h3>
+    <p>- Create tables, charts, and formulas in seconds.<br />- Get instant insights and summaries powered by AI.</p>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/k6mM3wsFpxFzBzg03gaoebjTZtt7iRyKk1wC%20(1).gif?width=1348&height=880&name=k6mM3wsFpxFzBzg03gaoebjTZtt7iRyKk1wC%20(1).gif" alt="Sheets AI" /></div>
+    <a href="https://support.google.com/docs/answer/14218565?hl=en" class="btn" target="_blank">Click here for all the details</a>
+
+    <hr />
+
+    <h3>Turn your notes into quick knowledge</h3>
+    <p>- Upload your files, links, videos, and more—NotebookLM organizes them all.<br />- Get summaries, maps, study guides, even podcasts from your sources.</p>
+    <a href="https://support.google.com/notebooklm/?hl=es#topic=16164070" class="btn" target="_blank">Click here for all the details</a>
+
+    <h3>Create powerful videos with Google VIDS</h3>
+    <p>- Generate professional videos for presentations, updates, or reports.<br />- Just describe your idea, and AI will do the rest.</p>
+    <a href="https://workspace.google.com/intl/es-419/products/vids/" class="btn" target="_blank">Click here for all the details</a>
+
+    <hr />
+
+    <div class="challenge-badge"><img src="https://iluma.bio/hs-fs/hubfs/Challenge.png?width=250&height=170&name=Challenge.png" alt="Challenge" /></div>
+    <h2>Email challenge</h2>
+    <p>Create your <strong>corporate digital signature</strong> and set it up in your email account. Follow the step-by-step instructions in the video and click on the resources button.</p>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/Archivo@300x.png?width=468&height=468&name=Archivo@300x.png" alt="Digital signature" /></div>
+    <a href="https://docs.google.com/document/d/1ZQCwnDO5h-D5aE4A5xo7PHDqKYYkZELeCC2UnwMLHgU/edit?usp=drive_link" class="btn" target="_blank">Archivo de recursos de firma digital</a>
+    <p><strong>Make sure to do it before continuing to the next section!</strong></p>
+    <hr />
+    <footer>Copyright &copy; 2025, Iluma Alliance</footer>
+  </section>
+
+  <!-- HUMAN ELEMENT -->
+  <section id="human">
+    <h1><strong>HUMAN</strong> ELEMENT</h1>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/Human%20element-1.png?width=700&height=694&name=Human%20element-1.png" alt="Human element" /></div>
+    <p>At Iluma, the Human Element is our top priority. That is why we offer a variety of spaces and benefits designed to help you <strong>unlock your full potential and support your well-being.</strong></p>
+
+    <div class="flex-center">
+      <img src="https://iluma.bio/hs-fs/hubfs/ILU-logo%20curiosity.png?width=200&height=45&name=ILU-logo%20curiosity.png" alt="Curiosity Lab" />
+      <img src="https://iluma.bio/hs-fs/hubfs/ILU-logo%20lid.png?width=100&height=57&name=ILU-logo%20lid.png" alt="LID" />
+    </div>
+    <p>For our leaders at Iluma, we have a program designed to <strong>strengthen leadership through skill building and competency development.</strong></p>
+    <p>This journey includes knowledge capsules and hands-on learning experiences.</p>
+    <p>If you are a leader, you will receive LID information and invitations directly in your email inbox.</p>
+    <p><strong>Make sure to remember this email:</strong> <a href="mailto:curiositylab@iluma.bio" style="color:#6c63ff;">curiositylab@iluma.bio</a></p>
+    <p>It is from you will receive valuable information and invitations.</p>
+
+    <h3>Development conversations</h3>
+    <h2>Nurturing your Well-Being</h2>
+    <p>Because your well-being is our priority, we have created a variety of offerings designed to support and care for you in three essential dimensions:</p>
+
+    <div class="flex-center">
+      <div class="dimension-card">
+        <img src="https://iluma.bio/hs-fs/hubfs/ILU-Dimensi%C3%B3n%20mental.png?width=200&height=200&name=ILU-Dimensi%C3%B3n%20mental.png" alt="Mental" />
+        <p>Mental</p>
+      </div>
+      <div class="dimension-card">
+        <img src="https://iluma.bio/hs-fs/hubfs/ILU-Dimensi%C3%B3n%20financiera.png?width=200&height=200&name=ILU-Dimensi%C3%B3n%20financiera.png" alt="Financial" />
+        <p>Financial</p>
+      </div>
+      <div class="dimension-card">
+        <img src="https://iluma.bio/hs-fs/hubfs/ILU-Dimensi%C3%B3n%20intelectual.png?width=200&height=200&name=ILU-Dimensi%C3%B3n%20intelectual.png" alt="Intellectual" />
+        <p>Intellectual</p>
+      </div>
+    </div>
+
+    <h3>Iluma benefits</h3>
+    <div class="benefits-badge">
+      <span>Insurances</span>
+      <span>Financial support</span>
+      <span>Courses</span>
+      <span>Bonuses</span>
+    </div>
+    <p>And more! They are designed for you and ready to make a difference.</p>
+    <a href="https://intranet.iluma.bio/nutriendo-tu-bienestar/" class="btn" target="_blank">Find them in the Nurturing Your Well-Being section on our intranet.</a>
+
+    <h3>Talks and more</h3>
+    <p>Get ready to receive invitations in your calendar and inbox for expert-led <strong>talks, activities, and other experiences</strong> designed to nourish what truly matters.</p>
+    <p><strong>👉 How to identify it?</strong> Look for <a href="mailto:hello@iluma.bio" style="color:#6c63ff;">hello@iluma.bio</a> as the sender.</p>
+
+    <div class="flex-center" style="gap:32px;">
+      <img src="https://iluma.bio/hs-fs/hubfs/ILU-Persona.png?width=100&height=196&name=ILU-Persona.png" alt="Persona" />
+      <div style="text-align:left; max-width:500px;">
+        <p><strong>If you want to make the most of this offer—or if you have any questions—remember that you can count on your Business Partner</strong>, the person from the Talent Team who supports you in your day-to-day life at Iluma:</p>
+        <p>- If you want to learn more about our benefits<br />- If you are curious about learning and development opportunities<br />- If you need support with difficult conversations or challenging situations<br />- If you have general questions about how our ecosystem works</p>
+      </div>
+    </div>
+
+    <p><strong>Before you finish, there is one last thing you should know: from now on, your best ally to stay connected with our ecosystem is called:</strong></p>
+    <div class="section-img"><img src="https://iluma.bio/hs-fs/hubfs/ILU-%20Banner%20inicial-1.png?width=2000&height=596&name=ILU-%20Banner%20inicial-1.png" alt="Newsletter banner" /></div>
+    <p>It's the monthly newsletter you receive in your email. Make sure to read it! It includes valuable information about the Alliance, our mindset, business updates, training opportunities, and more.</p>
+    <div style="margin: 40px 0;">
+      <a href="https://sites.google.com/premexcorp.com/mendevacantes?usp=sharing" class="btn" target="_blank">Conoce nuestras vacantes Trainee Pro</a>
+    </div>
+
+    <p><strong>Great job!</strong> You have almost completed your first Focus Morning—but one mission remains.</p>
+    <div class="section-img"><img src="https://iluma.bio/hubfs/ILU-GIF-Focus-morning.gif" alt="Focus Morning GIF" /></div>
+
+    <div class="game-section">
+      <img src="https://iluma.bio/hs-fs/hubfs/Challenge.png?width=200&height=136&name=Challenge.png" alt="Challenge" style="width:120px;" />
+      <h2>GAME CHALLENGE</h2>
+      <p>Are you ready to prove everything you have discovered today?<br />Test your knowledge, unlock your digital badge, and become an official <strong>Iluma Explorer</strong>.</p>
+      <a href="https://cutt.ly/NtYjcE2h" class="btn" target="_blank">Click here to start the game</a>
+    </div>
+
+    <hr />
+    <footer>Copyright &copy; 2025, Iluma Alliance</footer>
+  </section>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const mobileNav = document.getElementById('mobileNav');
+
+    toggle.addEventListener('click', () => {
+      const isOpen = mobileNav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+      toggle.textContent = isOpen ? '✕' : '☰';
+      toggle.setAttribute('aria-label', isOpen ? 'Close main navigation' : 'Open main navigation');
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '☰';
+        toggle.setAttribute('aria-label', 'Open main navigation');
+      });
+    });
+
+    // Highlight active nav link on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
+
+    function setActiveLink(id) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveLink(entry.target.id);
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
